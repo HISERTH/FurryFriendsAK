@@ -1,0 +1,150 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Furry Friends Booking</title>
+<link href="css/bootstrap-4.4.1.css" rel="stylesheet" type="text/css">
+<link href="style.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<img class="backhome" src="images/1 (1).jpg">
+<nav class="navbar navbar-expand-lg navbar-light bg-light"> 
+	<a href="index.html"><img class="logo" src="images/Logo.png"></a>
+	  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent1" aria-controls="navbarSupportedContent1" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+	  <div class="collapse navbar-collapse" id="navbarSupportedContent1">
+	    <ul class="navbar-nav mr-auto">
+	      <li class="nav-item"> <a class="nav-link" href="about.html">About<span class="sr-only">(current)</span></a> </li>
+	      <li class="nav-item"> <a class="nav-link" href="services.html">Services</a> </li>
+		  <li class="nav-item"> <a class="nav-link active" href="booking.html">Booking</a> </li>
+		  <li class="nav-item"> <a class="nav-link" href="fees.html">Fees</a> </li>
+		  <li class="nav-item"> <a class="nav-link" href="gallery.html">Gallery</a> </li>
+		  <li class="nav-item"> <a class="nav-link" href="contact.html">Contact</a> </li>
+		  <li class="nav-item"> <a class="nav-link" href="loyalty.html">Loyalty</a> </li>
+        </ul>
+  </div>
+</nav>
+
+<div class="booking-container">
+    <h1>Book an Appointment</h1>
+    <form action="/submit-booking" method="POST" enctype="multipart/form-data">
+      <fieldset>
+        <legend>Owner Information</legend>
+        <label for="owner-name">Full Name</label>
+        <input type="text" id="owner-name" name="owner_name" required />
+
+        <label for="owner-email">Email Address</label>
+        <input type="email" id="owner-email" name="owner_email" required />
+
+        <label for="owner-phone">Phone Number</label>
+        <input type="tel" id="owner-phone" name="owner_phone" required />
+
+        <label for="contact-method">Preferred Contact Method</label>
+        <select id="contact-method" name="contact_method">
+          <option value="phone">Phone</option>
+          <option value="email">Email</option>
+          <option value="text">Text</option>
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend>Pet Information</legend>
+        <label for="pet-name">Pet's Name</label>
+        <input type="text" id="pet-name" name="pet_name" required />
+
+        <label for="species">Species</label>
+        <select id="species" name="species">
+          <option value="dog">Dog</option>
+          <option value="cat">Cat</option>
+        </select>
+
+        <label for="breed">Breed</label>
+        <input type="text" id="breed" name="breed" />
+
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" min="0" />
+
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="neutered">Neutered/Spayed</option>
+        </select>
+
+        <label for="medical">Medical Conditions or Allergies</label>
+        <textarea id="medical" name="medical"></textarea>
+
+        <label for="vaccination">Vaccination Status</label>
+        <select id="vaccination" name="vaccination">
+          <option value="up-to-date">Up-to-date</option>
+          <option value="not-up-to-date">Not up-to-date</option>
+        </select>
+
+        <label for="vaccination-records">Upload Vaccination Records</label>
+        <input type="file" id="vaccination-records" name="vaccination_records" />
+      </fieldset>
+      <fieldset>
+        <legend>Service Selection</legend>
+        <label><input type="checkbox" name="services" value="grooming" /> Grooming Spa</label>
+        <label><input type="checkbox" name="services" value="training" /> Training Sessions</label>
+        <label><input type="checkbox" name="services" value="daycare" /> Day Care</label>
+        <label><input type="checkbox" name="services" value="boarding" /> Boarding (Doggy Hotel)</label>
+        <label><input type="checkbox" name="services" value="pool" /> Heated Pool Session</label>
+        <label><input type="checkbox" name="services" value="cat-enrichment" /> Cat Enrichment</label>
+      </fieldset>
+      <fieldset>
+        <legend>Appointment Details</legend>
+        <label for="preferred-date">Preferred Date</label>
+        <input type="date" id="preferred-date" name="preferred_date" required />
+
+        <label for="preferred-time">Preferred Time Slot</label>
+        <select id="preferred-time" name="preferred_time">
+          <option value="morning">Morning</option>
+          <option value="afternoon">Afternoon</option>
+          <option value="evening">Evening</option>
+        </select>
+
+        <label for="alternate-date">Alternate Date</label>
+        <input type="date" id="alternate-date" name="alternate_date" />
+
+        <label for="additional-notes">Additional Notes or Requests</label>
+        <textarea id="additional-notes" name="additional_notes"></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>Transportation Services</legend>
+        <label>Would you like pick-up and drop-off services?</label>
+        <label><input type="radio" name="transportation" value="yes" /> Yes</label>
+        <label><input type="radio" name="transportation" value="no" checked /> No</label>
+
+        <label for="address">Address (if yes)</label>
+        <textarea id="address" name="address"></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>Pet Photo (Optional)</legend>
+        <label for="pet-photo">Upload a photo of your pet</label>
+        <input type="file" id="pet-photo" name="pet_photo" />
+      </fieldset>
+      <fieldset>
+        <legend>Consent</legend>
+        <label><input type="checkbox" name="consent" required /> I agree to the <a href="/terms">terms and conditions</a>.</label>
+      </fieldset>
+
+      <button type="submit" onclick="alert('You've made a booking!')">Submit Booking</button>
+    </form>
+  </div>
+
+<footer><div class="confooter">
+	<div class="col2"><img class="logofoot" src="images/Logo.png"></div>
+	<div class="col2"><p class="foottext">furryfriends@gmail.com<br>
+	08534584697<br>
+	3-1 Marlton Rd, Co. Wicklow</p></div>
+	</div>
+	</footer>
+
+<script src="js/jquery-3.4.1.min.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap-4.4.1.js"></script>
+</body>
+</html>
+
